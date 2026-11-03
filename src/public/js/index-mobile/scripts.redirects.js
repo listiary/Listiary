@@ -6,12 +6,12 @@ async function showEditor(articleName, itemId) {
 	{
 		if(mode == "public" || mode == "normative")
 		{
-			window.location.href = "/m.editor/m.editor.php?article="
+			window.location.href = "/m.editor.php?article="
 				+ articleName + "&domain=" + mode + "&itemid=" + itemId;
 		}
 		else if(mode == "personal")
 		{
-			window.location.href = "/m.editor/m.editor.php?article="
+			window.location.href = "/m.editor.php?article="
 				+ articleName + "&domain=" + mode + "&username=" + user;
 		}
 		else if(mode == "private")
@@ -28,12 +28,12 @@ async function showViewer(articleName, itemId) {
 
 	if(mode == "public" || mode == "normative")
 	{
-		window.location.href = "/m.codeviewer/m.codeviewer.php?article="
+		window.location.href = "/m.codeviewer.php?article="
 			+ articleName + "&domain=" + mode + "&itemid=" + itemId;
 	}
 	else if(mode == "personal")
 	{
-		window.location.href = "/m.codeviewer/m.codeviewer.php?article="
+		window.location.href = "/m.codeviewer.php?article="
 			+ articleName + "&domain=" + mode + "&username=" + user;
 	}
 	else if(mode == "private")
