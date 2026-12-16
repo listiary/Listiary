@@ -150,7 +150,7 @@ class LocalLoaderPlugin extends ListiaryPlugin {
 			//if our articleId is non-existant, load home article instead
 			if (namespaces[articleId] == null) articleId = json.items[0].id;
 
-			addLargeTree(articleId);
+			DomPopulator.addLargeTree(articleId);
 			//addOpsWidget(articleId);
 		});
 	}

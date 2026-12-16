@@ -22,12 +22,12 @@ class CopyTextTool extends ListiaryBranchingTool {
 					event.stopPropagation();
 					this._copycb(text);
 				}
-				highlight_TextPop_WithEvents(anchor);
+				DomManipulator.highlight_TextPop_WithEvents(anchor);
 			});
 		});
 
 		//finish
-		addLargeTree(articleId);
+		DomPopulator.addLargeTree(articleId);
 	}
 
 	_copycb(text) { 										//Copy text to clipboard
@@ -71,7 +71,7 @@ class CopyFirstLinkTool extends ListiaryBranchingTool {
 					event.stopPropagation();
 					this._copycb(text);
 				}
-				highlight_TextPop_WithEvents(anchor);
+				DomManipulator.highlight_TextPop_WithEvents(anchor);
 			});
 		});
 	}
@@ -115,7 +115,7 @@ class CopyEntryTool extends ListiaryBranchingTool {
 					event.stopPropagation();
 					copycb(text);
 				}
-				highlight_TextPop_WithEvents(span);
+				DomManipulator.highlight_TextPop_WithEvents(span);
 			});
 
 			let anchors = element.querySelectorAll('a');
@@ -127,12 +127,12 @@ class CopyEntryTool extends ListiaryBranchingTool {
 					event.preventDefault();
 					copycb(text);
 				};
-				highlight_TextPop_WithEvents(anchor);
+				DomManipulator.highlight_TextPop_WithEvents(anchor);
 			});
 		});
 
 		//finish
-		addLargeTree(articleId);
+		DomPopulator.addLargeTree(articleId);
 	}
 }
 class CopyDescribeEntryTool extends ListiaryBranchingTool {
@@ -169,7 +169,7 @@ class CopyDescribeEntryTool extends ListiaryBranchingTool {
 					event.stopPropagation();
 					this._copycb(text);
 				}
-				highlight_TextPop_WithEvents(span);
+				DomManipulator.highlight_TextPop_WithEvents(span);
 			});
 
 			let anchors = element.querySelectorAll('a');
@@ -181,12 +181,12 @@ class CopyDescribeEntryTool extends ListiaryBranchingTool {
 					event.preventDefault();
 					this._copycb(text);
 				};
-				highlight_TextPop_WithEvents(anchor);
+				DomManipulator.highlight_TextPop_WithEvents(anchor);
 			});
 		});
 
 		//finish
-		addLargeTree(articleId);
+		DomPopulator.addLargeTree(articleId);
 	}
 
 	_copycb(text) { 										//Copy text to clipboard
@@ -219,7 +219,7 @@ class CopyElementsTool extends ListiaryBranchingTool {
 					event.stopPropagation();
 					this._copycb(span.textContent);
 				}
-				highlight_TextPop_WithEvents(span);
+				DomManipulator.highlight_TextPop_WithEvents(span);
 			});
 
 			let anchors = element.querySelectorAll('a');
@@ -231,12 +231,12 @@ class CopyElementsTool extends ListiaryBranchingTool {
 					event.preventDefault();
 					this._copycb(anchor.href);
 				};
-				highlight_TextPop_WithEvents(anchor);
+				DomManipulator.highlight_TextPop_WithEvents(anchor);
 			});
 		});
 
 		//finish
-		addLargeTree(articleId);
+		DomPopulator.addLargeTree(articleId);
 	}
 
 	_copycb(text) { 										//Copy text to clipboard
@@ -316,7 +316,7 @@ class SortAzTool extends ListiaryBranchingTool {					//Sort by text A-Z
 		newTree.items = newList;
 
 		//finish
-		addLargeTree(articleId);
+		DomPopulator.addLargeTree(articleId);
 	}
 	_createCommentElement(commentText) {
 
@@ -422,7 +422,7 @@ class SortZaTool extends ListiaryBranchingTool {					//Sort by text Z-A
 		newTree.items = newList;
 
 		//finish
-		addLargeTree(articleId);
+		DomPopulator.addLargeTree(articleId);
 	}
 	_createCommentElement(commentText) {
 
@@ -550,7 +550,7 @@ class SortAzGenericTool extends ListiaryBranchingTool {				//Sort by a given dec
 		newTree.items = newList;
 
 		//finish
-		addLargeTree(articleId);
+		DomPopulator.addLargeTree(articleId);
 	}
 	_createCommentElement(commentText) {
 
@@ -677,7 +677,7 @@ class SortZaGenericTool extends ListiaryBranchingTool {				//Sort by a given dec
 		newTree.items = newList;
 
 		//finish
-		addLargeTree(articleId);
+		DomPopulator.addLargeTree(articleId);
 	}
 	_createCommentElement(commentText) {
 
@@ -802,7 +802,7 @@ class SortByGenericTool extends ListiaryBranchingTool {				//Sort by a given dec
 		newTree.items = newList;
 
 		//finish
-		addLargeTree(articleId);
+		DomPopulator.addLargeTree(articleId);
 	}
 	_createCommentElement(commentText) {
 
@@ -859,7 +859,7 @@ class HighlightTool extends ListiaryBranchingTool {					//Highlight selected ent
 		super.Select();
 
 		//draw
-		addLargeTree(articleId);
+		DomPopulator.addLargeTree(articleId);
 
 		//do actual change
 		document.querySelectorAll('.treedata').forEach(element =>
@@ -874,7 +874,7 @@ class HighlightTool extends ListiaryBranchingTool {					//Highlight selected ent
 				span.onclick = (event) =>
 				{
 					event.stopPropagation();
-					highlight_Text(span, this.HighlightColor);
+					DomManipulator.highlight_Text(span, this.HighlightColor);
 
 					let elemId = element.id;
 					let node = namespaces[elemId];
@@ -894,7 +894,7 @@ class HighlightTool extends ListiaryBranchingTool {					//Highlight selected ent
 				{
 					event.preventDefault();
 					event.stopPropagation();
-					highlight_Text(anchor, this.HighlightColor);
+					DomManipulator.highlight_Text(anchor, this.HighlightColor);
 
 					let elemId = element.id;
 					let node = namespaces[elemId];
@@ -912,7 +912,7 @@ class RemoveHighlightTool extends ListiaryBranchingTool {			//Remove highlight f
 		super.Select();
 
 		//draw
-		addLargeTree(articleId);
+		DomPopulator.addLargeTree(articleId);
 
 		document.querySelectorAll('.treedata').forEach(element =>
 		{
@@ -926,7 +926,7 @@ class RemoveHighlightTool extends ListiaryBranchingTool {			//Remove highlight f
 				span.onclick = (event) =>
 				{
 					event.stopPropagation();
-					unhighlight_Text(span);
+					DomManipulator.unhighlight_Text(span);
 
 					let elemId = element.id;
 					let node = namespaces[elemId];
@@ -946,7 +946,7 @@ class RemoveHighlightTool extends ListiaryBranchingTool {			//Remove highlight f
 				{
 					event.preventDefault();
 					event.stopPropagation();
-					unhighlight_Text(anchor);
+					DomManipulator.unhighlight_Text(anchor);
 
 					let elemId = element.id;
 					let node = namespaces[elemId];
@@ -976,7 +976,7 @@ class MassRemoveHighlightTool extends ListiaryBranchingTool {		//Remove highligh
 		}
 
 		//draw
-		addLargeTree(articleId);
+		DomPopulator.addLargeTree(articleId);
 
 		this.UnSelect();
 	}
@@ -989,7 +989,7 @@ class PickRandomTool extends ListiaryBranchingTool {
 		super.Select();
 
 		//add
-		addLargeTree(articleId);
+		DomPopulator.addLargeTree(articleId);
 
 		//do
 		const elements = Array.from(document.querySelectorAll('.treedata'));
@@ -1009,12 +1009,12 @@ class PickRandomTool extends ListiaryBranchingTool {
 		let spans = randomElement.querySelectorAll('span');
 		spans.forEach(span =>
 		{
-			highlightPicked(span);
+			DomManipulator.highlightPicked(span);
 		});
 		let anchors = randomElement.querySelectorAll('a');
 		anchors.forEach(anchor =>
 		{
-			highlightPicked(anchor);
+			DomManipulator.highlightPicked(anchor);
 		});
 	}
 }

@@ -33,7 +33,7 @@
 	<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1.0">
 	<meta name="author" content="Demon of reason">
 	<link rel="stylesheet" type="text/css" href="/css/m.index.css" />
-	<title>Radiowatch</title>
+	<title>Softwares</title>
 </head>
 <body style="height:100%;">
 
@@ -41,7 +41,7 @@
 	<div id="sidenav" >
 
 		<!-- This is the menu 'X' button -->
-		<a href="javascript: closeNav();" class="closebtn"
+		<a href="javascript: DomManipulator.closeNav();" class="closebtn"
 		style="position: absolute; top: 0; right: 0; font-size: 36px; margin-right: 10px;
 		padding: 8px; text-decoration: none; color: #818181; display: block; transition: 0.3s;">
 			<svg xmlns='http://www.w3.org/2000/svg' width='25' height='25' style='margin-top:14px;' viewBox='0 0 25 25'>
@@ -51,7 +51,7 @@
 		</a>
 		
 		<!-- This is the menu '🡠' button -->
-		<a id="menuArrow" href="javascript: showNextMenu();" class="closebtn" style="
+		<a id="menuArrow" href="javascript: DomManipulator.showNextMenu();" class="closebtn" style="
 		position: absolute; top: 0; right: 20; font-size: 25px;
 		padding: 8px; text-decoration: none; color: #818181; display: inline; transition: 0.3s;
 		padding-left: 30px;
@@ -103,35 +103,35 @@
 
 		<!-- MenuNext -->
 		<br id="MenuNextTopAnchor" class="MenuNext"/>
-		<a style="display: none;" href="javascript:showHighlightersMenu();" class="MenuNext">
+		<a style="display: none;" href="javascript:DomManipulator.showHighlightersMenu();" class="MenuNext">
 			<img src="/img/pencil-simple-line-bold.png" style="margin-top:2px; margin-bottom: 10px; width:24px; height:24px; vertical-align: text-top;" />
 			<span style="padding-left:10px;">Highlighters</span>
 		</a>
-		<a style="display: none;" href="javascript:showSortersMenu();" class="MenuNext">
+		<a style="display: none;" href="javascript:DomManipulator.showSortersMenu();" class="MenuNext">
 			<img src="/img/sort-ascending-bold.png" style="margin-top:2px; margin-bottom: 10px; width:24px; height:24px; vertical-align: text-top;" />
 			<span style="padding-left:10px;">Sorters</span>
 		</a>
-		<a style="display: none;" href="javascript:showCopiersMenu();" class="MenuNext">
+		<a style="display: none;" href="javascript:DomManipulator.showCopiersMenu();" class="MenuNext">
 			<img src="/img/copy-bold.png" style="margin-top:2px; margin-bottom: 10px; width:24px; height:24px; vertical-align: text-top;" />
 			<span style="padding-left:10px;">Copiers</span>
 		</a>
-		<a style="display: none;" href="javascript:showPickersMenu();" class="MenuNext">
+		<a style="display: none;" href="javascript:DomManipulator.showPickersMenu();" class="MenuNext">
 			<img src="/img/arrow-fat-down-bold.png" style="margin-top:2px; margin-bottom: 10px; width:24px; height:24px; vertical-align: text-top;" />
 			<span style="padding-left:10px;">Pickers</span>
 		</a>
-		<a style="display: none;" href="javascript:showViewersMenu();" class="MenuNext">
+		<a style="display: none;" href="javascript:DomManipulator.showViewersMenu();" class="MenuNext">
 			<img src="/img/eye-bold.png" style="margin-top:2px; margin-bottom: 10px; width:24px; height:24px; vertical-align: text-top;" />
 			<span style="padding-left:10px;">Viewers</span>
 		</a>
-		<a style="display: none;" href="javascript:showFiltersMenu();" class="MenuNext">
+		<a style="display: none;" href="javascript:DomManipulator.showFiltersMenu();" class="MenuNext">
 			<img src="/img/funnel-bold.png" style="margin-top:2px; margin-bottom: 10px; width:24px; height:24px; vertical-align: text-top;" />
 			<span style="padding-left:10px;">Filters</span>
 		</a>
-		<a style="display: none;" href="javascript:showLanguagesMenu();" class="MenuNext">
+		<a style="display: none;" href="javascript:DomManipulator.showLanguagesMenu();" class="MenuNext">
 			<img src="/img/translate-bold.png" style="margin-top:2px; margin-bottom: 10px; width:24px; height:24px; vertical-align: text-top;" />
 			<span style="padding-left:10px;">Languages</span>
 		</a>
-		<a style="display: none;" href="javascript:showPluginsMenu();" class="MenuNext">
+		<a style="display: none;" href="javascript:DomManipulator.showPluginsMenu();" class="MenuNext">
 			<img src="/img/dots-three-circle-bold.png" style="margin-top:2px; margin-bottom: 10px; width:24px; height:24px; vertical-align: text-top;" />
 			<span style="padding-left:10px;">Plugins</span>
 		</a>
@@ -191,7 +191,7 @@
 	<!-- <img id="bookmark-trigger" src='index/mobile/img/star.png' />
 	<!-- <img id="translate-trigger" src='index/mobile/img/translate.png' />
 	<!-- <img id="talkpage-trigger" src='index/mobile/img/chat-text.png' /> -->
-	<span id="sidenav-trigger" onclick="openNav();">&#9776;</span>
+	<span id="sidenav-trigger" onclick="DomManipulator.openNav();">&#9776;</span>
 
 	<!-- Main page skeleton -->
 	<table id="skeleton">
@@ -204,9 +204,9 @@
 			</tr>
 			<tr style="max-height: 60px; height: 60px;">				
 				<td id="BottomToolbar" colspan="10" style="text-align: center; padding: 10px; padding-bottom: 20px; padding-top: 20px; background-color: #fff; display: none;">
-					<img id="BottomToolbarScrollButton" src="/img/arrow-line-up-thin.png" style="border: 1px solid black; border-radius: 40px; background-color: #ccc; padding:4px; height: 30px; width: 30px; cursor: pointer; margin: 7px;" onclick="javascript:scrollToTop();" />
+					<img id="BottomToolbarScrollButton" src="/img/arrow-line-up-thin.png" style="border: 1px solid black; border-radius: 40px; background-color: #ccc; padding:4px; height: 30px; width: 30px; cursor: pointer; margin: 7px;" onclick="javascript:DomManipulator.scrollToTop();" />
 					<img id="BottomToolbarEditButton" src="/img/code-thin.png" style="border: 1px solid black; border-radius: 40px; background-color: #ccc; padding:4px; height: 30px; width: 30px; cursor: pointer; margin: 7px;"/>
-					<img id="BottomToolbarBackButton" src="/img/arrow-elbow-up-left-thin.png" style="border: 1px solid black; border-radius: 40px; background-color: #ccc; padding:4px; height: 30px; width: 30px; cursor: pointer; margin: 7px;" onclick="javascript:navigateBreadcrumbBack();" />
+					<img id="BottomToolbarBackButton" src="/img/arrow-elbow-up-left-thin.png" style="border: 1px solid black; border-radius: 40px; background-color: #ccc; padding:4px; height: 30px; width: 30px; cursor: pointer; margin: 7px;" onclick="javascript:DomManipulator.navigateBreadcrumbBack();" />
 				</td>
 			</tr>
 		</tbody>
@@ -214,7 +214,7 @@
 	
 	
 	<!-- Scripts -->
-	<script type="text/javascript" src="/js/index-mobile/scripts.options.js"></script>
+	<script type="text/javascript" src="/js/index-mobile/scripts.Options.js"></script>
 	<script type="text/javascript" src="/js/index-mobile/plugin.base.js"></script>
 	<script type="text/javascript" src="/js/index-mobile/plugin.stream-player.js"></script>
 	<script type="text/javascript" src="/js/index-mobile/plugin.soundcloud-player.js"></script>
@@ -236,12 +236,11 @@
 	<!-- https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.0.0/crypto-js.min.js -->
 
 	<!-- main scripts -->
-	<script type="text/javascript" src="/js/index-mobile/scripts.more.js"></script>
-	<script type="text/javascript" src="/js/index-mobile/scripts.dom-manipulate.js"></script>
-	<script type="text/javascript" src="/js/index-mobile/scripts.dom-create.js"></script>
-	<script type="text/javascript" src="/js/index-mobile/scripts.redirects.js"></script>
-	<script type="text/javascript" src="/js/index-mobile/scripts.crypto.js"></script>
-	<script type="text/javascript" src="/js/index-mobile/scripts.json-loader.js"></script>
-	<script type="text/javascript" src="/js/index-mobile/scripts.js"></script>
+	<script type="text/javascript" src="/js/index-mobile/scripts/DomManipulator.js"></script>
+	<script type="text/javascript" src="/js/index-mobile/scripts/DomPopulator.js"></script>
+	<script type="text/javascript" src="/js/index-mobile/scripts/Redirector.js"></script>
+	<script type="text/javascript" src="/js/index-mobile/scripts/Decryptor.js"></script>
+	<script type="text/javascript" src="/js/index-mobile/scripts/JsonLoader.js"></script>
+	<script type="text/javascript" src="/js/index-mobile/scripts/scripts.js"></script>
 </body>
 </html>

@@ -103,8 +103,8 @@ class SoundcloudPlayerPlugin extends ListiaryPlugin {
 		this.coloredAnchors.forEach(anchor =>
 		{
 			anchor.style.cursor = 'pointer';
-			//unhighlight_Text(anchor);
-			highlight_Text(anchor, this.colorThemes[this.colorThemeIndex].Hex);
+			//DomManipulator.unhighlight_Text(anchor);
+			DomManipulator.highlight_Text(anchor, this.colorThemes[this.colorThemeIndex].Hex);
 		});
 	}
 
@@ -240,8 +240,8 @@ class SoundcloudPlayerPlugin extends ListiaryPlugin {
 				if(this.AddByUrlExtensionMode && this._isPlayableByExtension(url))
 				{
 					anchor.style.cursor = 'pointer';
-					//unhighlight_Text(anchor);
-					highlight_Text(anchor, this.colorThemes[this.colorThemeIndex].Hex);
+					//DomManipulator.unhighlight_Text(anchor);
+					DomManipulator.highlight_Text(anchor, this.colorThemes[this.colorThemeIndex].Hex);
 					anchor.href = "javascript:void(0);";
 					anchor.onclick = (event) =>
 					{

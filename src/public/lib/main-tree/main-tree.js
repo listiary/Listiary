@@ -2,6 +2,7 @@ const mainTree = {
 
 
 	//fields
+	InstanceTitle: "Listiary",			//title of the page after colon - "Blah blah | Listiary"
 	Color: "white",
 	Titler: null,
 	Container: null,
@@ -10,8 +11,8 @@ const mainTree = {
 	overlapType: "links",				//"dots" | "multiline" | "basic" | "links"		//links
 
 	//multiline
-	marginBlockItem: "0em",					//0.1em
-	marginBlockBranch: "0em",				//0.1em
+	marginBlockItem: "0em",				//0.1em
+	marginBlockBranch: "0em",			//0.1em
 
 
 	//public methods
@@ -47,9 +48,9 @@ const mainTree = {
 		//if(mode === "personal") filename = user + '.' + filename;
 		//else if(mode === "private") filename = user + '.' + filename;
 
-		var title = "<h2 style='margin-top: -25px; margin-bottom: 10px;'>" + obj.text + " <span style='text-decoration: none; vertical-align: super; position: relative; top: 0.2em; font-size: 70%; color: blue;'>[<a style='font-style: italic;' href='javascript:showEditor(\"" + filename + "\",\"" + obj.id + "\");'>edit</a>]</span></h2>";
+		var title = "<h2 style='margin-top: -25px; margin-bottom: 10px;'>" + obj.text + " <span style='text-decoration: none; vertical-align: super; position: relative; top: 0.2em; font-size: 70%; color: blue;'>[<a style='font-style: italic;' href='javascript:Redirector.showEditor(\"" + filename + "\",\"" + obj.id + "\");'>edit</a>]</span></h2>";
 
-		document.getElementById("BottomToolbarEditButton").onclick = function() { showEditor(filename, obj.id); };
+		document.getElementById("BottomToolbarEditButton").onclick = function() { Redirector.showEditor(filename, obj.id); };
 
 
 		var prodHtml = mainTree.translateBaseProductionShallow(obj);
@@ -62,7 +63,7 @@ const mainTree = {
 			if (document.documentElement.scrollHeight > document.documentElement.clientHeight)
 			{
 				document.getElementById("BottomToolbar").style.display = "table-cell";
-				document.getElementById("BottomToolbarEditButton").onclick = function() { showEditor(filename, obj.id); };
+				document.getElementById("BottomToolbarEditButton").onclick = function() { Redirector.showEditor(filename, obj.id); };
 			}}, 800);
 	},
 	drawMobile: function(id){
@@ -78,20 +79,20 @@ const mainTree = {
 		//if(mode === "personal") filename = user + '.' + filename;
 		//else if(mode === "private") filename = user + '.' + filename;
 		
-		var title = "<h2 style='margin-top: -25px; margin-bottom: 10px;'>" + obj.text + " <span style='text-decoration: none; vertical-align: super; position: relative; top: 0.2em; font-size: 70%; color: blue;'>[<a style='font-style: italic;' href='javascript:showEditor(\"" + filename + "\",\"" + obj.id + "\");'>edit</a>]</span></h2>";
+		var title = "<h2 style='margin-top: -25px; margin-bottom: 10px;'>" + obj.text + " <span style='text-decoration: none; vertical-align: super; position: relative; top: 0.2em; font-size: 70%; color: blue;'>[<a style='font-style: italic;' href='javascript:Redirector.showEditor(\"" + filename + "\",\"" + obj.id + "\");'>edit</a>]</span></h2>";
 		
 		var prodHtml = mainTree.translateBaseProductionShallow(obj);
 		mainTree.Container.innerHTML = title + prodHtml;
 		//console.log("Tree drawn: " + obj.id);
 		
 		mainTree.drawBreadcrumb_Compacted(id);
-		//highlight_DataElements();
+		//DomManipulator.highlight_DataElements();
 		
 		setTimeout(() => {
 			if (document.documentElement.scrollHeight > document.documentElement.clientHeight + 200)
 			{
 				document.getElementById("BottomToolbar").style.display = "table-cell";
-				document.getElementById("BottomToolbarEditButton").onclick = function() { showEditor(filename, obj.id); };
+				document.getElementById("BottomToolbarEditButton").onclick = function() { Redirector.showEditor(filename, obj.id); };
 			}}, 800);
 	},
 	drawBreadcrumb: function(id) {
@@ -106,11 +107,11 @@ const mainTree = {
 				breadCrumb = "<span class=\"breadcrumbmain\"> . </span>" + breadCrumb;
 			}
 			breadCrumb = 
-				"<a class=\"breadcrumbmain\" href=\"javascript:reloadJson(\'" + mode + "\',\'" + cur.id + "\');\">" + cur.text + "</a>" + breadCrumb;
+				"<a class=\"breadcrumbmain\" href=\"javascript:JsonLoader.reloadJson(\'" + mode + "\',\'" + cur.id + "\');\">" + cur.text + "</a>" + breadCrumb;
 		}
 		if (breadCrumb.length == 0)
 		{
-			breadCrumb = "<a class=\"breadcrumbmain\" href=\"javascript:reloadJson(\'" + mode + "\',\'" + cur.id + "\');\">" + cur.text + "</a>";
+			breadCrumb = "<a class=\"breadcrumbmain\" href=\"javascript:JsonLoader.reloadJson(\'" + mode + "\',\'" + cur.id + "\');\">" + cur.text + "</a>";
 		}
 		
 		//add html
@@ -133,13 +134,13 @@ const mainTree = {
 			cur = cur.parentItem;
 			if(isfirst == 1)
 			{
-				breadCrumb = "<a class=\"breadcrumbmain\" href=\"javascript:reloadJson(\'" + mode + "\',\'" + cur.id + "\');\">" + cur.text + "</a>" + breadCrumb;
+				breadCrumb = "<a class=\"breadcrumbmain\" href=\"javascript:JsonLoader.reloadJson(\'" + mode + "\',\'" + cur.id + "\');\">" + cur.text + "</a>" + breadCrumb;
 				isfirst = 0;
 			}
 			else
 			{
 				breadCrumb = "<span class=\"breadcrumbmain\" style='display: none;'> . </span>" + breadCrumb;
-				breadCrumb = "<a class=\"breadcrumbmain\" style='display: none;' href=\"javascript:reloadJson(\'" + mode + "\',\'" + cur.id + "\');\">" + cur.text + "</a>" + breadCrumb;
+				breadCrumb = "<a class=\"breadcrumbmain\" style='display: none;' href=\"javascript:JsonLoader.reloadJson(\'" + mode + "\',\'" + cur.id + "\');\">" + cur.text + "</a>" + breadCrumb;
 				hasDot = true;
 			}
 		}
@@ -201,15 +202,21 @@ const mainTree = {
 		if (mode != "public") args = "?domain=" + mode + "&article=" + id;
 		else args = "?article=" + id;
 		
+		//figure out the title of the page
 		var documentTitle = cur.text.charAt(0).toUpperCase() + cur.text.slice(1);
-		if(documentTitle.toLowerCase() == "radiowatch") documentTitle = "Home";
-		documentTitle += " | Radiowatch";
+		if(this.InstanceTitle && this.InstanceTitle.length > 0)
+		{
+			if(documentTitle.toLowerCase() == this.InstanceTitle.toLowerCase()) documentTitle = "Home";
+			documentTitle += " | " + this.InstanceTitle;
+		}
 		if(documentTitle.length > 60) 
 		{
 			documentTitle = documentTitle.substring(0, 56);
 			documentTitle += " ...";
 		}
 		document.title = documentTitle;
+		
+		
 		//window.history.replaceState("", documentTitle, args);
 		window.history.pushState("", documentTitle, args);
 		
@@ -241,7 +248,7 @@ const mainTree = {
 		//translate items
 		var items = "";
 		for (var i = 0; i < item.items.length; i++) {
-			if(options.CensoredNamespaces.includes(item.items[i].id)) continue;    //CENSOR NAMESPACES
+			if(Options.CensoredNamespaces.includes(item.items[i].id)) continue;    //CENSOR NAMESPACES
 			items += mainTree.translateItemShallow(item.items[i]);
 		}
 
@@ -428,7 +435,7 @@ const mainTree = {
 		return "<li class='treedata' style='" +
 				"max-width:" + availableWidth + 
 				"px; overflow: hidden; text-overflow: ellipsis;'>" +
-				"<a class=\"breadcrumb\" href=\"javascript:reloadJson(\'" + mode + "\',\'" + id + "\');\">" +
+				"<a class=\"breadcrumb\" href=\"javascript:JsonLoader.reloadJson(\'" + mode + "\',\'" + id + "\');\">" +
 				text + " " + "</a>" + linksHtml + "</li>";
 	},
 	_makeBranchItem_Basic_Colored: function(id, text, linksHtml, availablewidth, color) {
@@ -436,13 +443,13 @@ const mainTree = {
 		return "<li class='treedata' style='color: " +
 				color + "max-width:" + availablewidth + 
 				"px; overflow: hidden; text-overflow: ellipsis;'>" +
-				"<a class=\"breadcrumb\" href=\"javascript:reloadJson(\'" + mode + "\',\'" + id + "\');\">" +
+				"<a class=\"breadcrumb\" href=\"javascript:JsonLoader.reloadJson(\'" + mode + "\',\'" + id + "\');\">" +
 				text + " </a>" + linksHtml + "</li>";
 	},
 	_makeBranchItem_Dots: function(id, text, linksHtml) {
 		
 		return "<li class='treedata' style='display: flex; align-items: center; max-width: max-content; overflow: hidden;'>" +
-				"<a class=\"breadcrumb\" href=\"javascript:reloadJson(\'" + mode + "\',\'" + id + "\');\" " +
+				"<a class=\"breadcrumb\" href=\"javascript:JsonLoader.reloadJson(\'" + mode + "\',\'" + id + "\');\" " +
 				"style=\"flex-grow: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;\">" + 
 				text + " </a>" + linksHtml + "</li>";
 	},
@@ -450,14 +457,14 @@ const mainTree = {
 		
 		return "<li class='treedata' style='color: " +
 				color + "display: flex; align-items: center; max-width: max-content; overflow: hidden;'>" +
-				"<a class=\"breadcrumb\" href=\"javascript:reloadJson(\'" + mode + "\',\'" + id + "\');\" " +
+				"<a class=\"breadcrumb\" href=\"javascript:JsonLoader.reloadJson(\'" + mode + "\',\'" + id + "\');\" " +
 				"style=\"flex-grow: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;\">" + 
 				text + " </a>" + linksHtml + "</li>";
 	},
 	_makeBranchItem_Link: function(id, text) {
 		
 		return "<li class='treedata' style='display: flex; align-items: center; max-width: max-content; overflow: hidden;'>" +
-			"<a class=\"breadcrumb\" href=\"javascript:reloadJson(\'" + mode + "\',\'" + id + "\');\" " +
+			"<a class=\"breadcrumb\" href=\"javascript:JsonLoader.reloadJson(\'" + mode + "\',\'" + id + "\');\" " +
 			"style=\"flex-grow: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;\">" + 
 			text + " </a></li>";
 	},
@@ -465,14 +472,14 @@ const mainTree = {
 		
 		"<li class='treedata' style='color: " +
 		color + "display: flex; align-items: center; max-width: max-content; overflow: hidden;'>" +
-		"<a class=\"breadcrumb\" href=\"javascript:reloadJson(\'" + mode + "\',\'" + id + "\');\" " +
+		"<a class=\"breadcrumb\" href=\"javascript:JsonLoader.reloadJson(\'" + mode + "\',\'" + id + "\');\" " +
 		"style=\"flex-grow: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;\">" + 
 		text + " </a></li>";
 	},
 	_makeBranchItem_Multiline: function(id, text) {
 
 		return "<li class='treedata' style='display: flex; align-items: center; max-width: max-content; overflow: hidden;'>" +
-			"<a class=\"breadcrumb\" href=\"javascript:reloadJson(\'" + mode + "\',\'" + id + "\');\" " +
+			"<a class=\"breadcrumb\" href=\"javascript:JsonLoader.reloadJson(\'" + mode + "\',\'" + id + "\');\" " +
 			"style=\"flex-grow: 1; overflow: visible; text-overflow: clip; white-space: normal; word-wrap: break-word; margin-block: " + mainTree.marginBlockBranch + "; padding-left: 0.5em; text-indent: -0.5em;\">" +
 			text + " </a></li>";
 	},
@@ -480,7 +487,7 @@ const mainTree = {
 
 		"<li class='treedata' style='color: " +
 		color + "display: flex; align-items: center; max-width: max-content; overflow: hidden;'>" +
-		"<a class=\"breadcrumb\" href=\"javascript:reloadJson(\'" + mode + "\',\'" + id + "\');\" " +
+		"<a class=\"breadcrumb\" href=\"javascript:JsonLoader.reloadJson(\'" + mode + "\',\'" + id + "\');\" " +
 		"style=\"flex-grow: 1; overflow: visible; text-overflow: clip; white-space: normal; word-wrap: break-word; margin-block: " + mainTree.marginBlockBranch + "; padding-left: 0.5em; text-indent: -0.5em;\">" +
 		text + " </a></li>";
 	},

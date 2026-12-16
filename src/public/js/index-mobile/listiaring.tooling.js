@@ -160,7 +160,7 @@ class ListiaryBranchingTool extends ListiaryTool {
 		articleId = this.OldArticleId;
 		this.OldArticleId = null;
 		this.NewArticleId = null;
-		addLargeTree(articleId);
+		DomPopulator.addLargeTree(articleId);
 	}
 
 	_getRandomString(length = 16) {
