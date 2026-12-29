@@ -3,7 +3,7 @@ class Redirector {
 	//Redirects
 	static async showEditor(articleName, itemId) {
 
-		if(Options.ShowEditor == false) showViewer(articleName, itemId);
+		if(Options.ShowEditor == false) this.showViewer(articleName, itemId);
 		else
 		{
 			if(mode == "public" || mode == "normative")

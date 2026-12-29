@@ -591,6 +591,6 @@
 	</script>
 
 	<!-- Load main scripts -->
-	<script src="/js/codeviewer.js"></script>
+	<script src="/js/codeviewer/scripts.js"></script>
 </body>
 </html>

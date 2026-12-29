@@ -20,8 +20,27 @@
 		$url = "/m.userhome.php";
 		$username = $_SESSION['username'];
 	}
-
 	//echo '<script>alert("' . $username . '")</script>';
+	
+
+	//get configurations for the page
+	require_once __DIR__ . "/../config/config.php";
+		$custom_donate_url = CUSTOM_DONATE_URL;
+		$forums_url = FORUMS_URL;
+		$library_url = GITHUB_LISTIARY_LIBRARY_URL;
+		$docs_url = GITHUB_LISTIARY_DOCUMENTATION_URL;
+		$gh_url = GITHUB_LISTIARY_ORGANIZATION_URL;
+	$add_mode_links = INDEXPAGE_MOBILE_ADD_MODE_LINKS;
+	$add_contact_link = INDEXPAGE_MOBILE_ADD_CONTACT_US_LINK;
+	$add_report_bug_link = INDEXPAGE_MOBILE_ADD_REPORT_BUG_LINK;
+	$add_forums_link = INDEXPAGE_MOBILE_ADD_FORUMS_LINK;
+	$add_tos_link = INDEXPAGE_MOBILE_ADD_TOS_LINK;
+	$add_pp_link = INDEXPAGE_MOBILE_ADD_PP_LINK;
+	$add_lib_link = INDEXPAGE_MOBILE_ADD_LIBRARY_LINK;
+	$add_docs_link = INDEXPAGE_MOBILE_ADD_DOCS_LINK;
+	$add_gh_link = INDEXPAGE_MOBILE_ADD_GITHUB_LINK;
+	$add_donate_link = INDEXPAGE_MOBILE_ADD_DONATE_LINK;
+	$is_donate_link_custom = INDEXPAGE_MOBILE_IS_DONATE_LINK_CUSTOM;
 ?>
 
 <!DOCTYPE html>
@@ -67,26 +86,34 @@
 
 
 		<!-- MenuMain -->
-		<a id="userlink" href="<?php echo $url; ?>" class="MenuMain"><?php echo $text; ?></a><!-- <a href="javascript:void(0);">Settings</a> -->
-		<!-- <a id="modelink_personal" href="javascript:personalClick('<?php echo $username; ?>');" class="MenuMain">public mode</a>
-		<a id="modelink_private" href="javascript:privateClick('<?php echo $usercode; ?>');" style="display:none;" class="MenuMain">personal mode</a>
-		<a id="modelink_normative" href="javascript:normativeClick();" style="display:none;" class="MenuMain">private mode</a>
-		<a id="modelink_public" href="javascript:publicClick();" style="display:none;" class="MenuMain">normative mode</a> -->
+		<a id="userlink" href="<?php echo $url; ?>" class="MenuMain"><?php echo $text; ?></a>
+		<!-- <a href="javascript:void(0);">Settings</a> -->
+		<?php if($add_mode_links) {
+			echo "<a id='modelink_personal' href='javascript:personalClick(\"$username\");' class='MenuMain'>public mode</a>";
+			echo "<a id='modelink_private' href='javascript:privateClick(\"$usercode\");' style='display:none;' class='MenuMain'>personal mode</a>";
+			echo "<a id='modelink_normative' href='javascript:normativeClick();' style='display:none;' class='MenuMain'>private mode</a>";
+			echo "<a id='modelink_public' href='javascript:publicClick();' style='display:none;' class='MenuMain'>normative mode</a>";
+		} ?>
 		<hr id="MenuMainMiddleAnchor" style="margin: 22px;" class="MenuMain"/>
-		<a href="m.index.php" class="MenuMain">Wiki Index</a>
-		<a href="m.session/m.usersindex.php" class="MenuMain">Users Index</a>
-		<a href="#" target="_blank" class="MenuMain">About</a>
-		<a href="https://forums.listiary.org/" target="_blank" class="MenuMain">Forums</a>
-		<a href="contact/mobile/contact.php" class="MenuMain">Contact us</a>
-		<a href="contact/mobile/report-bug.php" class="MenuMain">Report a bug</a>
-		<a href="contact/mobile/donate.php" class="MenuMain">Donate</a>
+		<a href="#" target="_blank" class="MenuMain">New tab here</a>
+		<a href="/m.index.php" class="MenuMain">Wiki Index</a>
+		<a href="/m.usersindex.php" class="MenuMain">Users Index</a>
+		<a href="/m.about.php" target="_blank" class="MenuMain">About</a>
+		<?php if($add_contact_link) { echo "<a href='/m.contact.php' class='MenuMain'>Contact us</a>"; } ?>
+		<?php if($add_report_bug_link) { echo "<a href='/m.report-bug.php' class='MenuMain'>Report a bug</a>"; } ?>
+		<?php if($add_forums_link) { echo "<a href='$forums_url' target='_blank' class='MenuMain'>Forums</a>"; } ?>
+		<?php if($add_donate_link) {
+			if($is_donate_link_custom) { echo "<a href='$custom_donate_url' target='_blank' class='MenuMain'>Donate</a>"; }
+			else { echo "<a href='/m.donate.php' target='_blank' class='MenuMain'>Donate</a>"; }
+		} ?>
 		<br class="MenuMain">
 		<hr id="MenuMainBottomAnchor" style="margin: 22px;" class="MenuMain"/>
-		<a href="docs/m.terms-of-service.php" target="_blank" class="MenuMain">Terms of Use</a>
-		<a href="docs/m.privacy-policy.php" target="_blank" class="MenuMain">Privacy Policy</a>
-		<a href="https://library.listiary.org/" target="_blank" class="MenuMain">Describe Library</a>
-		<a href="https://documentation.listiary.org/" target="_blank" class="MenuMain">Describe Docs</a>
-		<a href="https://github.com/viktorchernev/DescribeCompiler" target="_blank" class="MenuMain">Describe Repo</a>
+		<?php if($add_tos_link) { echo "<a href='/m.terms-of-service.php' target='_blank' class='MenuMain'>Terms of Use</a>"; } ?>
+		<?php if($add_pp_link) { echo "<a href='/m.privacy-policy.php' target='_blank' class='MenuMain'>Privacy Policy</a>"; } ?>
+		<?php if($add_lib_link) { echo "<a href='$library_url' target='_blank' class='MenuMain'>Describe Library</a>"; } ?>
+		<?php if($add_docs_link) { echo "<a href='$docs_url' target='_blank' class='MenuMain'>Listiary Docs</a>"; } ?>
+		<?php if($add_gh_link) { echo "<a href='$gh_url' target='_blank' class='MenuMain'>Listiary Repos</a>"; } ?>
+
 
 
 
@@ -187,10 +214,10 @@
 	</div>
 
 	<!-- Triggers -->
-	<!-- <img id="history-trigger" src='index/mobile/img/clock.png' />
-	<!-- <img id="bookmark-trigger" src='index/mobile/img/star.png' />
-	<!-- <img id="translate-trigger" src='index/mobile/img/translate.png' />
-	<!-- <img id="talkpage-trigger" src='index/mobile/img/chat-text.png' /> -->
+	<!-- <img id="history-trigger" src='/img/clock.png' />
+	<!-- <img id="bookmark-trigger" src='/img/star.png' />
+	<!-- <img id="translate-trigger" src='/img/translate.png' />
+	<!-- <img id="talkpage-trigger" src='/img/chat-text.png' /> -->
 	<span id="sidenav-trigger" onclick="DomManipulator.openNav();">&#9776;</span>
 
 	<!-- Main page skeleton -->
@@ -203,7 +230,7 @@
 				<td colspan="10" id="LargeContainer"></td>
 			</tr>
 			<tr style="max-height: 60px; height: 60px;">				
-				<td id="BottomToolbar" colspan="10" style="text-align: center; padding: 10px; padding-bottom: 20px; padding-top: 20px; background-color: #fff; display: none;">
+				<td id="BottomToolbar" colspan="10" style="text-align: center; padding: 10px; padding-bottom: 20px; padding-top: 20px; background-color: #fff;">
 					<img id="BottomToolbarScrollButton" src="/img/arrow-line-up-thin.png" style="border: 1px solid black; border-radius: 40px; background-color: #ccc; padding:4px; height: 30px; width: 30px; cursor: pointer; margin: 7px;" onclick="javascript:DomManipulator.scrollToTop();" />
 					<img id="BottomToolbarEditButton" src="/img/code-thin.png" style="border: 1px solid black; border-radius: 40px; background-color: #ccc; padding:4px; height: 30px; width: 30px; cursor: pointer; margin: 7px;"/>
 					<img id="BottomToolbarBackButton" src="/img/arrow-elbow-up-left-thin.png" style="border: 1px solid black; border-radius: 40px; background-color: #ccc; padding:4px; height: 30px; width: 30px; cursor: pointer; margin: 7px;" onclick="javascript:DomManipulator.navigateBreadcrumbBack();" />
@@ -214,20 +241,22 @@
 	
 	
 	<!-- Scripts -->
-	<script type="text/javascript" src="/js/index-mobile/scripts.Options.js"></script>
-	<script type="text/javascript" src="/js/index-mobile/plugin.base.js"></script>
-	<script type="text/javascript" src="/js/index-mobile/plugin.stream-player.js"></script>
-	<script type="text/javascript" src="/js/index-mobile/plugin.soundcloud-player.js"></script>
-		<script type="text/javascript" src="https://w.soundcloud.com/player/api.js"></script>
-	<script type="text/javascript" src="/js/index-mobile/plugin.local-loader.js"></script>
-	<script type="text/javascript" src="/../sources/payload.js"></script>
+	<script type="text/javascript" src="/js/index/scripts/Options.js"></script>
+	
+	<!-- plugins -->
+	<script type="text/javascript" src="/js/index/plugins/plugin-base.js"></script>
+	<script type="text/javascript" src="/js/index/plugins/stream-player.js"></script>
+	<script type="text/javascript" src="/js/index/plugins/soundcloud-player.js"></script>
+	<script type="text/javascript" src="https://w.soundcloud.com/player/api.js"></script>
+	<script type="text/javascript" src="/js/index/plugins/local-loader.js"></script>
+	<script type="text/javascript" src="/sources/payload.js"></script>
 
 	<!-- tooling -->
-	<script type="text/javascript" src="/js/index-mobile/listiaring.tool-management.js"></script>
-	<script type="text/javascript" src="/js/index-mobile/listiaring.tooling.js"></script>
-	<script type="text/javascript" src="/js/index-mobile/listiaring.common.js"></script>
-	<script type="text/javascript" src="/js/index-mobile/listiaring.common-tools.js"></script>
-	<script type="text/javascript" src="/js/index-mobile/listiaring.js"></script>
+	<script type="text/javascript" src="/js/index/tools/tool-managers.js"></script>
+	<script type="text/javascript" src="/js/index/tools/tool-bases.js"></script>
+	<script type="text/javascript" src="/js/index/tools/common-funcs.js"></script>
+	<script type="text/javascript" src="/js/index/tools/common-tools.js"></script>
+	<script type="text/javascript" src="/js/index/tools/add-tools.js"></script>
 
 	<!-- other scripts -->
 	<script type="text/javascript" src="/lib/mobile-detector/mobile-detector.js"></script>
@@ -236,11 +265,11 @@
 	<!-- https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.0.0/crypto-js.min.js -->
 
 	<!-- main scripts -->
-	<script type="text/javascript" src="/js/index-mobile/scripts/DomManipulator.js"></script>
-	<script type="text/javascript" src="/js/index-mobile/scripts/DomPopulator.js"></script>
-	<script type="text/javascript" src="/js/index-mobile/scripts/Redirector.js"></script>
-	<script type="text/javascript" src="/js/index-mobile/scripts/Decryptor.js"></script>
-	<script type="text/javascript" src="/js/index-mobile/scripts/JsonLoader.js"></script>
-	<script type="text/javascript" src="/js/index-mobile/scripts/scripts.js"></script>
+	<script type="text/javascript" src="/js/index/scripts/DomManipulator.js"></script>
+	<script type="text/javascript" src="/js/index/scripts/DomPopulator.js"></script>
+	<script type="text/javascript" src="/js/index/scripts/Redirector.js"></script>
+	<script type="text/javascript" src="/js/index/scripts/Decryptor.js"></script>
+	<script type="text/javascript" src="/js/index/scripts/JsonLoader.js"></script>
+	<script type="text/javascript" src="/js/index/scripts/scripts.js"></script>
 </body>
 </html>

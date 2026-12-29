@@ -5,13 +5,11 @@ class Options {
 	static ListiaryVersionFull = "Listiary v 0.0.2";
 	
 	
-	// JsonLoader - settings - logging
-	static traceNamespacePopulation = true;
-	static traceNamespaceFixation = true;
-	
-	// JsonLoader - settings - unknown
-	static publicRootFilename = ".radiowatch";				//test.root
-    static publicRootArticle = "radiowatch.rnode";
+	// JsonLoader Module
+	static traceNamespacePopulation = false;
+	static traceNamespaceFixation = false;
+	static publicRootFilename = "softwares";
+    static publicRootArticle = "softwares.rnode";
     static defaultMode = "public";
 	
 

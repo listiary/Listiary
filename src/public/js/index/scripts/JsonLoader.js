@@ -1,11 +1,11 @@
 class JsonLoader {
 	
 	
-	//main functions
+	//main methods
 	static async loadJson(mode = null, article = null) {
 
-		if(mode == null) mode = default_mode;
-		if(article == null) article = public_root_article;
+		if(mode == null) mode = Options.defaultMode;
+		if(article == null) article = Options.publicRootArticle;
 		
 		var rjson = await this.#fetchJson(mode, article);
 		if (!articleId) this.#setDefaultArticleId(rjson);
@@ -18,8 +18,8 @@ class JsonLoader {
 	}
 	static async reloadJson(mode = null, article = null) {
 		
-		if(mode == null) mode = default_mode;
-		if(article == null) article = public_root_article;
+		if(mode == null) mode = Options.defaultMode;
+		if(article == null) article = Options.publicRootArticle;
 
 		var rjson = await this.#fetchJson(mode, article);
 		this.#populateNamespaces(rjson);

@@ -22,6 +22,26 @@
 	}
 
 	//echo '<script>alert("' . $username . '")</script>';
+	
+	
+	//get configurations for the page
+	require_once __DIR__ . "/../config/config.php";
+		$custom_donate_url = CUSTOM_DONATE_URL;
+		$forums_url = FORUMS_URL;
+		$library_url = GITHUB_LISTIARY_LIBRARY_URL;
+		$docs_url = GITHUB_LISTIARY_DOCUMENTATION_URL;
+		$gh_url = GITHUB_LISTIARY_ORGANIZATION_URL;
+	$add_mode_links = INDEXPAGE_DESKTOP_ADD_MODE_LINKS;
+	$add_contact_link = INDEXPAGE_DESKTOP_ADD_CONTACT_US_LINK;
+	$add_report_bug_link = INDEXPAGE_DESKTOP_ADD_REPORT_BUG_LINK;
+	$add_forums_link = INDEXPAGE_DESKTOP_ADD_FORUMS_LINK;
+	$add_tos_link = INDEXPAGE_DESKTOP_ADD_TOS_LINK;
+	$add_pp_link = INDEXPAGE_DESKTOP_ADD_PP_LINK;
+	$add_lib_link = INDEXPAGE_DESKTOP_ADD_LIBRARY_LINK;
+	$add_docs_link = INDEXPAGE_DESKTOP_ADD_DOCS_LINK;
+	$add_gh_link = INDEXPAGE_DESKTOP_ADD_GITHUB_LINK;
+	$add_donate_link = INDEXPAGE_DESKTOP_ADD_DONATE_LINK;
+	$is_donate_link_custom = INDEXPAGE_DESKTOP_IS_DONATE_LINK_CUSTOM;
 ?>
 
 <!DOCTYPE html>
@@ -41,7 +61,7 @@
 	<div id="sidenav" >
 
 		<!-- This is the menu 'X' button -->
-		<a href="javascript: closeNav();" class="closebtn"
+		<a href="javascript: DomManipulator.closeNav();" class="closebtn"
 		style="position: absolute; top: 0; right: 0; font-size: 36px; margin-right: 10px;
 		padding: 8px; text-decoration: none; color: #818181; display: block; transition: 0.3s;">
 			<svg xmlns='http://www.w3.org/2000/svg' width='25' height='25' style='margin-top:14px;' viewBox='0 0 25 25'>
@@ -51,7 +71,7 @@
 		</a>
 		
 		<!-- This is the menu '🡠' button -->
-		<a id="menuArrow" href="javascript: showNextMenu();" class="closebtn" style="
+		<a id="menuArrow" href="javascript: DomManipulator.showNextMenu();" class="closebtn" style="
 		position: absolute; top: 0; right: 20; font-size: 25px;
 		padding: 8px; text-decoration: none; color: #818181; display: inline; transition: 0.3s;
 		padding-left: 30px;
@@ -67,25 +87,36 @@
 
 
 		<!-- MenuMain -->
-		<a id="userlink" href="<?php echo $url; ?>" class="MenuMain"><?php echo $text; ?></a><!-- <a href="javascript:void(0);">Settings</a> -->
-		<a id="modelink_personal" href="javascript:personalClick('<?php echo $username; ?>');" class="MenuMain">public mode</a>
-		<a id="modelink_private" href="javascript:privateClick('<?php echo $usercode; ?>');" style="display:none;" class="MenuMain">personal mode</a>
-		<a id="modelink_normative" href="javascript:normativeClick();" style="display:none;" class="MenuMain">private mode</a>
-		<a id="modelink_public" href="javascript:publicClick();" style="display:none;" class="MenuMain">normative mode</a>
+		<a id="userlink" href="<?php echo $url; ?>" class="MenuMain"><?php echo $text; ?></a>
+		<!-- <a href="javascript:void(0);">Settings</a> -->
+		<?php
+		if($add_mode_links)
+		{
+			echo "<a id='modelink_personal' href='javascript:personalClick(\"$username\");' class='MenuMain'>public mode</a>";
+			echo "<a id='modelink_private' href='javascript:privateClick(\"$usercode\");' style='display:none;' class='MenuMain'>personal mode</a>";
+			echo "<a id='modelink_normative' href='javascript:normativeClick();' style='display:none;' class='MenuMain'>private mode</a>";
+			echo "<a id='modelink_public' href='javascript:publicClick();' style='display:none;' class='MenuMain'>normative mode</a>";
+		}
+		?>
 		<hr id="MenuMainMiddleAnchor" style="margin: 22px;" class="MenuMain"/>
-		<a href="#" target="_blank" class="MenuMain">About</a>
-		<a href="https://forums.listiary.org/" target="_blank" class="MenuMain">Forums</a>
-		<a href="contact/mobile/contact.php" class="MenuMain">Contact us</a>
-		<a href="contact/mobile/report-bug.php" class="MenuMain">Report a bug</a>
-		<a href="contact/mobile/donate.php" class="MenuMain">Donate</a>
+		<a href="#" target="_blank" class="MenuMain">New tab here</a>
+		<a href="/index.php" class="MenuMain">Wiki Index</a>
+		<a href="/usersindex.php" class="MenuMain">Users Index</a>
+		<a href="/about.php" target="_blank" class="MenuMain">About</a>
+		<?php if($add_contact_link) { echo "<a href='/contact.php' class='MenuMain'>Contact us</a>"; } ?>
+		<?php if($add_report_bug_link) { echo "<a href='/report-bug.php' class='MenuMain'>Report a bug</a>"; } ?>
+		<?php if($add_forums_link) { echo "<a href='$forums_url' target='_blank' class='MenuMain'>Forums</a>"; } ?>
+		<?php if($add_donate_link) {
+			if($is_donate_link_custom) { echo "<a href='$custom_donate_url' target='_blank' class='MenuMain'>Donate</a>"; }
+			else { echo "<a href='/donate.php' target='_blank' class='MenuMain'>Donate</a>"; }
+		} ?>
 		<br class="MenuMain">
 		<hr id="MenuMainBottomAnchor" style="margin: 22px;" class="MenuMain"/>
-		<a href="docs/m.terms-of-service.php" target="_blank" class="MenuMain">Terms of Use</a>
-		<a href="docs/m.privacy-policy.php" target="_blank" class="MenuMain">Privacy Policy</a>
-		<a href="https://library.listiary.org/" target="_blank" class="MenuMain">Describe Library</a>
-		<a href="https://documentation.listiary.org/" target="_blank" class="MenuMain">Describe Docs</a>
-		<a href="https://github.com/viktorchernev/DescribeCompiler" target="_blank" class="MenuMain">Describe Repo</a>
-
+		<?php if($add_tos_link) { echo "<a href='/terms-of-service.php' target='_blank' class='MenuMain'>Terms of Use</a>"; } ?>
+		<?php if($add_pp_link) { echo "<a href='/privacy-policy.php' target='_blank' class='MenuMain'>Privacy Policy</a>"; } ?>
+		<?php if($add_lib_link) { echo "<a href='$library_url' target='_blank' class='MenuMain'>Describe Library</a>"; } ?>
+		<?php if($add_docs_link) { echo "<a href='$docs_url' target='_blank' class='MenuMain'>Listiary Docs</a>"; } ?>
+		<?php if($add_gh_link) { echo "<a href='$gh_url' target='_blank' class='MenuMain'>Listiary Repos</a>"; } ?>
 
 
 		<div style="position: absolute; bottom: 50; left: 0; right: 0; background-color: #ccc; margin-top: 30px; display: flex; justify-content: center; align-items: center; gap: 10px;">
@@ -101,35 +132,35 @@
 
 		<!-- MenuNext -->
 		<br id="MenuNextTopAnchor" class="MenuNext"/>
-		<a style="display: none;" href="javascript:showHighlightersMenu();" class="MenuNext">
+		<a style="display: none;" href="javascript:DomManipulator.showHighlightersMenu();" class="MenuNext">
 			<img src="/img/pencil-simple-line-bold.png" style="margin-top:2px; margin-bottom: 10px; width:24px; height:24px; vertical-align: text-top;" />
 			<span style="padding-left:10px;">Highlighters</span>
 		</a>
-		<a style="display: none;" href="javascript:showSortersMenu();" class="MenuNext">
+		<a style="display: none;" href="javascript:DomManipulator.showSortersMenu();" class="MenuNext">
 			<img src="/img/sort-ascending-bold.png" style="margin-top:2px; margin-bottom: 10px; width:24px; height:24px; vertical-align: text-top;" />
 			<span style="padding-left:10px;">Sorters</span>
 		</a>
-		<a style="display: none;" href="javascript:showCopiersMenu();" class="MenuNext">
+		<a style="display: none;" href="javascript:DomManipulator.showCopiersMenu();" class="MenuNext">
 			<img src="/img/copy-bold.png" style="margin-top:2px; margin-bottom: 10px; width:24px; height:24px; vertical-align: text-top;" />
 			<span style="padding-left:10px;">Copiers</span>
 		</a>
-		<a style="display: none;" href="javascript:showPickersMenu();" class="MenuNext">
+		<a style="display: none;" href="javascript:DomManipulator.showPickersMenu();" class="MenuNext">
 			<img src="/img/arrow-fat-down-bold.png" style="margin-top:2px; margin-bottom: 10px; width:24px; height:24px; vertical-align: text-top;" />
 			<span style="padding-left:10px;">Pickers</span>
 		</a>
-		<a style="display: none;" href="javascript:showViewersMenu();" class="MenuNext">
+		<a style="display: none;" href="javascript:DomManipulator.showViewersMenu();" class="MenuNext">
 			<img src="/img/eye-bold.png" style="margin-top:2px; margin-bottom: 10px; width:24px; height:24px; vertical-align: text-top;" />
 			<span style="padding-left:10px;">Viewers</span>
 		</a>
-		<a style="display: none;" href="javascript:showFiltersMenu();" class="MenuNext">
+		<a style="display: none;" href="javascript:DomManipulator.showFiltersMenu();" class="MenuNext">
 			<img src="/img/funnel-bold.png" style="margin-top:2px; margin-bottom: 10px; width:24px; height:24px; vertical-align: text-top;" />
 			<span style="padding-left:10px;">Filters</span>
 		</a>
-		<a style="display: none;" href="javascript:showLanguagesMenu();" class="MenuNext">
+		<a style="display: none;" href="javascript:DomManipulator.showLanguagesMenu();" class="MenuNext">
 			<img src="/img/translate-bold.png" style="margin-top:2px; margin-bottom: 10px; width:24px; height:24px; vertical-align: text-top;" />
 			<span style="padding-left:10px;">Languages</span>
 		</a>
-		<a style="display: none;" href="javascript:showPluginsMenu();" class="MenuNext">
+		<a style="display: none;" href="javascript:DomManipulator.showPluginsMenu();" class="MenuNext">
 			<img src="/img/dots-three-circle-bold.png" style="margin-top:2px; margin-bottom: 10px; width:24px; height:24px; vertical-align: text-top;" />
 			<span style="padding-left:10px;">Plugins</span>
 		</a>
@@ -185,11 +216,11 @@
 	</div>
 
 	<!-- Triggers -->
-	<!-- <img id="history-trigger" src='index/desktop/img/clock.png' />
-	<!-- <img id="bookmark-trigger" src='index/desktop/img/star.png' />
-	<!-- <img id="translate-trigger" src='index/desktop/img/translate.png' />
-	<!-- <img id="talkpage-trigger" src='index/desktop/img/chat-text.png' /> -->
-	<span id="sidenav-trigger" onclick="openNav();">&#9776;</span>
+	<!-- <img id="history-trigger" src='/img/clock.png' />
+	<!-- <img id="bookmark-trigger" src='/img/star.png' />
+	<!-- <img id="translate-trigger" src='/img/translate.png' />
+	<!-- <img id="talkpage-trigger" src='/img/chat-text.png' /> -->
+	<span id="sidenav-trigger" onclick="DomManipulator.openNav();">&#9776;</span>
 
 	<!-- Main page skeleton -->
 	<table id="skeleton">
@@ -202,9 +233,9 @@
 			</tr>
 			<tr style="max-height: 60px; height: 60px;">				
 				<td id="BottomToolbar" colspan="10" style="text-align: center; padding: 10px; padding-bottom: 20px; padding-top: 20px; background-color: #fff; display: none;">
-					<img id="BottomToolbarScrollButton" src="/img/arrow-line-up-thin.png" style="border: 1px solid black; border-radius: 40px; background-color: #ccc; padding:4px; height: 30px; width: 30px; cursor: pointer; margin: 7px;" onclick="javascript:scrollToTop();" />
+					<img id="BottomToolbarScrollButton" src="/img/arrow-line-up-thin.png" style="border: 1px solid black; border-radius: 40px; background-color: #ccc; padding:4px; height: 30px; width: 30px; cursor: pointer; margin: 7px;" onclick="javascript:DomManipulator.scrollToTop();" />
 					<img id="BottomToolbarEditButton" src="/img/code-thin.png" style="border: 1px solid black; border-radius: 40px; background-color: #ccc; padding:4px; height: 30px; width: 30px; cursor: pointer; margin: 7px;"/>
-					<img id="BottomToolbarBackButton" src="/img/arrow-elbow-up-left-thin.png" style="border: 1px solid black; border-radius: 40px; background-color: #ccc; padding:4px; height: 30px; width: 30px; cursor: pointer; margin: 7px;" onclick="javascript:navigateBreadcrumbBack();" />
+					<img id="BottomToolbarBackButton" src="/img/arrow-elbow-up-left-thin.png" style="border: 1px solid black; border-radius: 40px; background-color: #ccc; padding:4px; height: 30px; width: 30px; cursor: pointer; margin: 7px;" onclick="javascript:DomManipulator.navigateBreadcrumbBack();" />
 				</td>
 			</tr>
 		</tbody>
@@ -212,20 +243,22 @@
 	
 	
 	<!-- Scripts -->
-	<script type="text/javascript" src="/js/index-mobile/scripts.options.js"></script>
-	<script type="text/javascript" src="/js/index-mobile/plugin.base.js"></script>
-	<script type="text/javascript" src="/js/index-mobile/plugin.stream-player.js"></script>
-	<script type="text/javascript" src="/js/index-mobile/plugin.soundcloud-player.js"></script>
-		<script type="text/javascript" src="https://w.soundcloud.com/player/api.js"></script>
-	<script type="text/javascript" src="/js/index-mobile/plugin.local-loader.js"></script>
-	<script type="text/javascript" src="/../sources/payload.js"></script>
+	<script type="text/javascript" src="/js/index/scripts/Options.js"></script>
+	
+	<!-- plugins -->
+	<script type="text/javascript" src="/js/index/plugins/plugin-base.js"></script>
+	<script type="text/javascript" src="/js/index/plugins/stream-player.js"></script>
+	<script type="text/javascript" src="/js/index/plugins/soundcloud-player.js"></script>
+	<script type="text/javascript" src="https://w.soundcloud.com/player/api.js"></script>
+	<script type="text/javascript" src="/js/index/plugins/local-loader.js"></script>
+	<script type="text/javascript" src="/sources/payload.js"></script>
 
 	<!-- tooling -->
-	<script type="text/javascript" src="/js/index-mobile/listiaring.tool-management.js"></script>
-	<script type="text/javascript" src="/js/index-mobile/listiaring.tooling.js"></script>
-	<script type="text/javascript" src="/js/index-mobile/listiaring.common.js"></script>
-	<script type="text/javascript" src="/js/index-mobile/listiaring.common-tools.js"></script>
-	<script type="text/javascript" src="/js/index-mobile/listiaring.js"></script>
+	<script type="text/javascript" src="/js/index/tools/tool-managers.js"></script>
+	<script type="text/javascript" src="/js/index/tools/tool-bases.js"></script>
+	<script type="text/javascript" src="/js/index/tools/common-funcs.js"></script>
+	<script type="text/javascript" src="/js/index/tools/common-tools.js"></script>
+	<script type="text/javascript" src="/js/index/tools/add-tools.js"></script>
 
 	<!-- other scripts -->
 	<script type="text/javascript" src="/lib/mobile-detector/mobile-detector.js"></script>
@@ -234,12 +267,11 @@
 	<!-- https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.0.0/crypto-js.min.js -->
 
 	<!-- main scripts -->
-	<script type="text/javascript" src="/js/index-mobile/scripts.more.js"></script>
-	<script type="text/javascript" src="/js/index-mobile/scripts.dom-manipulate.js"></script>
-	<script type="text/javascript" src="/js/index-mobile/scripts.dom-create.js"></script>
-	<script type="text/javascript" src="/js/index-mobile/scripts.redirects.js"></script>
-	<script type="text/javascript" src="/js/index-mobile/scripts.crypto.js"></script>
-	<script type="text/javascript" src="/js/index-mobile/scripts.json-loader.js"></script>
-	<script type="text/javascript" src="/js/index-mobile/scripts.js"></script>
+	<script type="text/javascript" src="/js/index/scripts/DomManipulator.js"></script>
+	<script type="text/javascript" src="/js/index/scripts/DomPopulator.js"></script>
+	<script type="text/javascript" src="/js/index/scripts/Redirector.js"></script>
+	<script type="text/javascript" src="/js/index/scripts/Decryptor.js"></script>
+	<script type="text/javascript" src="/js/index/scripts/JsonLoader.js"></script>
+	<script type="text/javascript" src="/js/index/scripts/scripts.js"></script>
 </body>
 </html>
